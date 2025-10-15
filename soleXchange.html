@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoleXchange – Where Kicks Meet Confidence</title>
+  <link rel="stylesheet" href="soleXchange.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Monoton&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header role="banner">
+    <h1 tabindex="0">SoleXchange</h1>
+    <nav role="navigation" aria-label="Main Navigation">
+      <ul class="nav-list">
+  <li><a href="#home" tabindex="0" onclick="showHome();return false;">Home</a></li>
+  <li><a href="#sneakers" tabindex="0" onclick="showSneakers();return false;">Sneakers</a></li>
+        <li><a href="#cart" onclick="showCart()" tabindex="0" aria-label="View Cart">Cart</a></li>
+        <li><a href="#contact" tabindex="0">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="home" aria-label="Hero">
+      <h2>Where Kicks Meet Confidence</h2>
+      <p>Buy and sell authentic sneakers with ease and style. No fakes. No stress. Just clean kicks.</p>
+    </section>
+
+    <section class="sneakers" id="sneakers" aria-label="Sneaker Marketplace">
+      <h2 class="visually-hidden">Sneaker Marketplace</h2>
+      <div id="sneaker-list"></div>
+    </section>
+
+    <!-- SELL SECTION -->
+    <section id="sell" class="sell-form" aria-label="Sell Sneakers">
+      <h2>Sell Your Sneakers</h2>
+      <form id="sellSneakerForm" autocomplete="off">
+        <label for="sneakerName" class="visually-hidden">Sneaker Name</label>
+        <input type="text" id="sneakerName" placeholder="Sneaker Name" required aria-required="true">
+        <label for="sneakerPrice" class="visually-hidden">Price (₹)</label>
+        <input type="number" id="sneakerPrice" placeholder="Price (₹)" required aria-required="true" min="1">
+        <label for="sneakerImage" class="visually-hidden">Image URL</label>
+        <input type="text" id="sneakerImage" placeholder="Image URL" required aria-required="true">
+        <label for="sneakerSizes" class="visually-hidden">Sizes</label>
+        <input type="text" id="sneakerSizes" placeholder="Sizes (comma separated, e.g. UK 7,UK 8,UK 9)" required aria-required="true">
+        <button type="submit">Add to Marketplace</button>
+      </form>
+    </section>
+
+    <!-- CART SECTION -->
+    <section id="cart" class="cart-page" aria-label="Shopping Cart">
+      <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <h3 id="total">Total: ₹0</h3>
+      <button id="cartCheckoutBtn">Checkout</button>
+    </section>
+
+    <!-- Cart Checkout Modal -->
+    <div id="cartCheckoutPage" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button class="close" onclick="closeCartCheckout()" aria-label="Close Modal">&times;</button>
+        <h3>Cart Checkout</h3>
+        <div id="cartCheckoutSummary"></div>
+        <form id="cartCheckoutForm" autocomplete="off">
+          <input type="text" id="cartBuyerName" placeholder="Full Name" required><br>
+          <input type="text" id="cartBuyerAddress" placeholder="Address" required><br>
+          <input type="text" id="cartBuyerCity" placeholder="City" required><br>
+          <input type="text" id="cartBuyerZip" placeholder="ZIP Code" required><br>
+          <input type="tel" id="cartBuyerPhone" placeholder="Phone Number" required><br>
+          <select id="cartPaymentMethod" required>
+            <option value="">Select Payment Method</option>
+            <option value="cod">Cash on Delivery</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="upi">UPI</option>
+          </select><br>
+          <button type="submit">Confirm Order</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Checkout Modal (Buy Now) -->
+  <div id="checkoutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutItem">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal()" aria-label="Close Modal">&times;</button>
+      <h3>Checkout Summary</h3>
+      <p id="checkoutItem"></p>
+      <form id="buyNowForm" autocomplete="off">
+        <input type="text" id="buyerName" placeholder="Full Name" required><br>
+        <input type="text" id="buyerAddress" placeholder="Address" required><br>
+        <input type="text" id="buyerCity" placeholder="City" required><br>
+        <input type="text" id="buyerZip" placeholder="ZIP Code" required><br>
+        <input type="tel" id="buyerPhone" placeholder="Phone Number" required><br>
+        <select id="paymentMethod" required>
+          <option value="">Select Payment Method</option>
+          <option value="cod">Cash on Delivery</option>
+          <option value="card">Credit/Debit Card</option>
+          <option value="upi">UPI</option>
+        </select><br>
+        <button type="submit" id="confirmPurchaseBtn">Confirm Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thank You Page -->
+  <div id="thankYouPage" class="thank-you hidden" role="alertdialog" aria-modal="true">
+    <div class="thank-container">
+      <h2>🎉 Thank You for Your Purchase!</h2>
+      <p>Your sneaker order has been confirmed. We'll deliver your heat soon!</p>
+      <button onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <footer id="contact" role="contentinfo">
+    <h2>Contact Us</h2>
+    <ul class="contact-list">
+      <li>Arya Bawchikar – CEO</li>
+      <li>Anvaya Desai – Design Head</li>
+      <li>Saksham Charkari – Financial Head</li>
+      <li>Onkar Bangar – Marketing Head</li>
+      <li>Pushkar Baviskar – Operation Head</li>
+    </ul>
+    <p>© 2025 SoleXchange. All rights reserved.</p>
+  </footer>
+  <script src="soleXchange.js"></script>
+</body>
+<style>
+  .visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+  }
+  .contact-list {
+    list-style: none;
+    margin: 0 0 10px 0;
+    padding: 0;
+  }
+</style>
+</html>
